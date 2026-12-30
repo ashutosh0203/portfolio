@@ -1,0 +1,11 @@
+# Keep local credentials, development tooling and generated artifacts out of uploads.
+.env*
+.agents/
+.taste-skill/
+.codex/
+.next/
+.vercel/
+node_modules/
+*.tsbuildinfo
+*.pem
+*.log

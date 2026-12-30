@@ -1,0 +1,464 @@
+/* Native-scroll choreography and pointer-responsive details. */
+:root {
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-progress: 0;
+}
+.reading-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.reading-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--page-progress));
+  transform-origin: left;
+}
+.topbar {
+  transition:
+    box-shadow 0.4s,
+    background-color 0.4s;
+}
+html[data-scrolled] .topbar {
+  background: var(--header-scrolled);
+  box-shadow: 0 8px 30px var(--header-shadow);
+}
+.navigation a[aria-current="location"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.navigation a[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+.hero-message {
+  animation: none;
+}
+.hero-message h1,
+.contact-inner h2 {
+  word-spacing: 0.04em;
+}
+.work-caption h3 {
+  letter-spacing: -0.045em;
+}
+.hero-line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+}
+.hero-message h1 .hero-line > span {
+  animation: title-unfold 1.15s calc(100ms + var(--line-delay, 0ms))
+    var(--motion-ease) both;
+}
+.hero-message p {
+  animation: soft-arrival 0.9s 350ms var(--motion-ease) both;
+}
+.hero-message .action-row {
+  animation: soft-arrival 0.9s 500ms var(--motion-ease) both;
+}
+.hero-art {
+  animation: art-reveal 1.3s 80ms var(--motion-ease) both;
+}
+.art-image {
+  inset: -16px;
+  transition: transform 0.5s var(--motion-ease);
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(1.02);
+}
+html[data-motion] .art-image {
+  translate: 0 var(--hero-depth, 0px);
+}
+html[data-motion] .hero-message {
+  translate: 0 calc(var(--hero-progress, 0) * -30px);
+}
+.hero-art .art-label {
+  animation: soft-arrival 0.8s 550ms var(--motion-ease) both;
+}
+.floating-card .floating-orbit {
+  transition:
+    transform 0.35s var(--motion-ease),
+    background-color 0.35s;
+}
+.floating-card:hover .floating-orbit {
+  transform: rotate(12deg);
+  background: var(--accent);
+}
+@keyframes title-unfold {
+  from {
+    transform: translate3d(0, 115%, 0) skewY(4deg);
+    opacity: 0.35;
+  }
+  to {
+    transform: translate3d(0, 0, 0) skewY(0);
+    opacity: 1;
+  }
+}
+@keyframes soft-arrival {
+  from {
+    transform: translate3d(0, 20px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+@keyframes art-reveal {
+  from {
+    clip-path: inset(7% 9% 7% 9% round 12px);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0% round 6px);
+    opacity: 1;
+  }
+}
+
+/* These entrances are triggered individually so long sections never wait as a unit. */
+html[data-motion] .motion-reveal {
+  opacity: 0.32;
+  transform: translate3d(0, 25px, 0);
+  transition:
+    opacity 0.55s var(--motion-ease),
+    transform 0.7s var(--motion-ease);
+}
+html[data-motion] .motion-reveal.motion-visible,
+html[data-motion] .motion-reveal:focus-within {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+html[data-motion] .motion-reveal:focus-within {
+  transition: none;
+}
+html[data-motion] .section-heading.motion-reveal,
+html[data-motion] .about-copy h2.motion-reveal {
+  opacity: 0.65;
+}
+html[data-motion] .section-heading.motion-visible,
+html[data-motion] .about-copy h2.motion-visible,
+html[data-motion] .section-heading:focus-within {
+  opacity: 1;
+}
+html[data-motion]
+  .about-copy
+  .motion-reveal:not(.motion-visible):not(:focus-within) {
+  transform: translateY(12px);
+}
+html[data-motion] .about-copy .motion-reveal:nth-child(2) {
+  transition-delay: 70ms;
+}
+html[data-motion] .about-copy .motion-reveal:nth-child(3) {
+  transition-delay: 120ms;
+}
+html[data-motion] .about-copy .motion-reveal:nth-child(4) {
+  transition-delay: 160ms;
+}
+html[data-motion] .about-copy .motion-reveal:nth-child(5) {
+  transition-delay: 190ms;
+}
+html[data-motion] .about-copy .motion-reveal:nth-child(6) {
+  transition-delay: 220ms;
+}
+
+/* Scroll-linked depth in project art and the portrait. */
+.work-item .project-art {
+  --entry: 1;
+  --depth: 0px;
+  --rest-angle: -1.2deg;
+  perspective: 1000px;
+}
+.work-item .doc-art {
+  --rest-angle: -4deg;
+}
+.work-item .shop-art {
+  --rest-angle: 3deg;
+}
+html[data-motion] .work-item .project-art {
+  clip-path: inset(
+    calc((1 - var(--entry)) * 7%) calc((1 - var(--entry)) * 3%) round 12px
+  );
+}
+.work-item .project-art .mock-window {
+  transform: translate3d(0, 4px, 0) rotate(var(--rest-angle));
+  transition:
+    transform 0.75s var(--motion-ease),
+    box-shadow 0.55s var(--motion-ease);
+}
+html[data-motion] .work-item .project-art .mock-window,
+html[data-motion] .work-item .project-screenshot-frame {
+  translate: 0 var(--depth);
+  scale: calc(0.94 + var(--entry, 1) * 0.06);
+}
+.work-button .work-caption > div {
+  transition: transform 0.45s var(--motion-ease);
+}
+.work-button:hover .work-caption > div,
+.work-button:focus-visible .work-caption > div {
+  transform: translateX(5px);
+}
+.project-arrow {
+  transition:
+    background 0.35s,
+    color 0.35s,
+    transform 0.5s var(--motion-ease),
+    border-color 0.35s;
+}
+.work-button:hover .project-arrow,
+.work-button:focus-visible .project-arrow {
+  transform: rotate(-9deg) scale(1.08);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-motion] .work-item .project-art::after {
+    content: "View project ↗";
+    position: absolute;
+    top: clamp(24px, var(--pointer-y, 50%), calc(100% - 24px));
+    left: clamp(70px, var(--pointer-x, 50%), calc(100% - 70px));
+    z-index: 4;
+    color: white;
+    background: #20211ff0;
+    border: 1px solid #ffffff45;
+    border-radius: 100px;
+    padding: 10px 15px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.72);
+    transition:
+      opacity 0.25s,
+      transform 0.4s var(--motion-ease);
+  }
+  html[data-motion] .work-item .project-art:hover::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  html[data-motion] .work-item .project-art:hover .mock-window {
+    transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) - 7px), 16px)
+      rotate(0) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+      scale(1.04);
+    box-shadow: 0 26px 65px #25364d38;
+  }
+  html[data-motion] .work-item .project-art:hover .project-screenshot-frame {
+    transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(1.045);
+    transition: transform 0.75s var(--motion-ease);
+  }
+  html[data-motion] .play-stage:hover .play-card {
+    transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) rotate(-2deg)
+      rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  }
+}
+
+/* Round the section edges as they arrive, and settle once in view. */
+html[data-motion] .about-section {
+  background: color-mix(
+    in srgb,
+    var(--base),
+    var(--section-tone) calc(var(--section-entry, 1) * 100%)
+  );
+  border-radius: calc((1 - var(--section-entry, 1)) * 42px)
+    calc((1 - var(--section-entry, 1)) * 42px) 0 0;
+}
+html[data-motion] .contact-section {
+  border-radius: calc((1 - var(--section-entry, 1)) * 54px)
+    calc((1 - var(--section-entry, 1)) * 54px) 0 0;
+}
+html[data-motion] .portrait-placeholder .portrait-monogram {
+  translate: 0 var(--depth, 0px);
+}
+html[data-motion] .portrait-placeholder img {
+  transform: scale(1.09);
+  translate: 0 var(--depth, 0px);
+}
+.play-stage {
+  perspective: 850px;
+}
+html[data-motion] .play-card {
+  translate: 0 calc(var(--depth, 0px) * 0.45);
+}
+.play-card {
+  transition:
+    background 0.45s,
+    border-radius 0.45s,
+    transform 0.55s var(--motion-ease);
+}
+.play-next {
+  transition:
+    transform 0.35s var(--motion-ease),
+    background 0.35s;
+}
+.play-next:hover {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+/* A progress line links the experience entries to the visitor's scroll position. */
+.timeline {
+  position: relative;
+  isolation: isolate;
+}
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 35px;
+  bottom: 32px;
+  width: 2px;
+  background: var(--line);
+  z-index: -1;
+  pointer-events: none;
+}
+.timeline::after {
+  background: var(--accent);
+  transform: scaleY(var(--timeline-progress, 1));
+  transform-origin: top;
+}
+.timeline-marker {
+  background: var(--base);
+}
+.timeline article {
+  position: relative;
+}
+.timeline article:hover .timeline-marker {
+  background: var(--accent);
+}
+.timeline-placeholder:hover .timeline-marker {
+  background: #888;
+}
+.metric-value {
+  font-variant-numeric: tabular-nums;
+}
+.highlight-facts .metric-value > span {
+  font: inherit;
+  color: inherit;
+}
+
+.pill {
+  transition:
+    transform 0.45s var(--motion-ease),
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.pill.primary:hover {
+  box-shadow: 0 8px 26px #dc4c3024;
+}
+.pill:active {
+  transform: scale(0.97);
+}
+.text-link span,
+.contact-socials a > span {
+  transition: transform 0.4s var(--motion-ease);
+}
+.text-link:hover span,
+.contact-socials a:hover > span {
+  transform: translate(3px, -3px);
+}
+.skill-tiles > div {
+  transition:
+    transform 0.45s var(--motion-ease),
+    background 0.3s;
+}
+.skill-tiles > div:hover .tech-symbol {
+  transform: rotate(-7deg) scale(1.06);
+}
+.tech-symbol {
+  transition: transform 0.45s var(--motion-ease);
+}
+.skill-display {
+  animation: soft-arrival 0.45s var(--motion-ease) both;
+}
+@media (max-width: 800px) {
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+  .hero-message h1 {
+    overflow-wrap: anywhere;
+  }
+  .highlight-facts {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr));
+  }
+  .highlight-facts > div {
+    min-width: 0;
+  }
+  .hero-message,
+  .about-copy,
+  .play-intro,
+  .contact-inner > div,
+  .highlights > div {
+    min-width: 0;
+  }
+  .art-image {
+    inset: -10px;
+  }
+  html[data-motion] .art-image {
+    translate: 0 calc(var(--hero-depth, 0px) * 0.45);
+  }
+  html[data-motion] .hero-message {
+    translate: none;
+  }
+  html[data-motion] .work-item .project-art .mock-window {
+    translate: 0 calc(var(--depth, 0px) * 0.45);
+  }
+  html[data-motion] .work-item .project-art {
+    clip-path: inset(calc((1 - var(--entry)) * 3%) 0 round 12px);
+  }
+  html[data-motion] .motion-reveal {
+    transform: translateY(16px);
+  }
+  html[data-motion] .motion-reveal.motion-visible,
+  html[data-motion] .motion-reveal:focus-within {
+    transform: translateY(0);
+  }
+  .timeline::before,
+  .timeline::after {
+    top: 27px;
+    bottom: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-message h1 .hero-line > span,
+  .hero-message p,
+  .hero-message .action-row,
+  .hero-art,
+  .hero-art .art-label {
+    animation: none !important;
+  }
+  .hero-line {
+    overflow: visible;
+  }
+  .art-image {
+    inset: 0;
+    transform: none;
+    translate: none;
+  }
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .work-item .project-art,
+  .section-heading h2 {
+    clip-path: none !important;
+  }
+  .work-item .project-art .mock-window,
+  .play-card,
+  .work-button:hover .work-caption > div,
+  .work-button:hover .project-arrow,
+  .skill-tiles > div:hover,
+  .skill-tiles > div:hover .tech-symbol,
+  .pill:hover,
+  .pill:active {
+    transform: none;
+    translate: none;
+  }
+  .timeline::after {
+    transform: none;
+  }
+}
