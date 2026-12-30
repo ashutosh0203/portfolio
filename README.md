@@ -1,6 +1,34 @@
-# Ashutosh Mishra — Portfolio
+# Ashutosh Mishra | Software Developer
 
-A responsive Next.js and TypeScript portfolio with custom CSS animations, interactive work previews, and editable personal content.
+[**View live portfolio**](https://ashutoshmishradev.vercel.app/) · [Résumé](https://ashutoshmishradev.vercel.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/ashutosh-mishra-500003247/) · [GitHub](https://github.com/ashutosh0203)
+
+My personal developer portfolio showcases my work in full-stack development, distributed systems, backend engineering, and applied AI. It is built with Next.js, React, and TypeScript and deployed on Vercel.
+
+## Featured projects
+
+| Project | Overview |
+| --- | --- |
+| [ChatApp](https://github.com/ashutosh0203/ChatApp) | Real-time messaging platform with User, Chat, and Mail microservices. |
+| [DocSpeak](https://github.com/ashutosh0203/DocSpeak) | Voice-enabled document Q&A using retrieval-augmented generation and semantic search. |
+| [QuickMart](https://github.com/ashutosh0203/QuickMart) | E-commerce platform with product discovery, checkout, and an admin dashboard. |
+| [Finance Dashboard Backend](https://github.com/ashutosh0203/financial-dashboard-backend) | Role-based finance API with dashboard analytics. |
+| [URL Shortener](https://github.com/ashutosh0203/URL_Shortner) | REST API for short links and click analytics. |
+| [Password Generator](https://github.com/ashutosh0203/PasswordGenerator) | Responsive React utility with customizable passwords and clipboard copying. |
+
+## Portfolio features
+
+- Responsive layouts, animated hero and section transitions, and interactive project previews.
+- Light and dark themes with a persistent preference and reduced-motion support.
+- Project filtering, skill categories, education, experience, and downloadable résumé.
+- Validated contact form with server-side SMTP email delivery.
+- Canonical URLs, XML sitemap, and Open Graph metadata for search and sharing.
+
+## Technology stack
+
+- **Frontend** — Next.js App Router, React, TypeScript, and CSS.
+- **Backend** — Next.js route handlers and Nodemailer.
+- **Deployment** — Vercel with automatic deployments from `main`.
+- **Code quality** — ESLint and TypeScript.
 
 ## Run locally
 
@@ -9,30 +37,19 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Run `npm run lint` and `npm run build` to validate changes.
+Open [http://localhost:3000](http://localhost:3000). Use `npm run lint` to check code quality and `npm run build` to validate the production build.
 
-## Personalize the content
+For contact form delivery, copy `.env.example` to `.env.local` and configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, and `CONTACT_TO_EMAIL`. Gmail requires an app password for SMTP authentication. Keep credentials in local or production environment variables. Set `SITE_URL` to `https://ashutoshmishradev.vercel.app` for production SEO metadata.
 
-Edit `components/data.ts` to update the headline, biography, skills, project descriptions, social links, and experience.
+To personalize the site, edit `components/data.ts` for profile information, projects, and experience. Set a project's `previewImage` and `caseStudy` to update its preview and details, and replace `public/resume.pdf` when the résumé changes.
 
-- Replace `personal.portrait` with a path such as `/portrait.jpg` after adding the image to `public/`.
-- For each project, set `previewImage` to a screenshot path such as `/chatapp.jpg` to replace its illustrative preview. Set `caseStudy` to the actual story and results of the project.
-- Update the experience dates and remove or replace the placeholder role when you have the information.
-- Replace `public/resume.pdf` with your latest résumé.
+## Project structure
 
-The layout is in `components/Portfolio.tsx` and `components/PortfolioStaticSections.tsx`. Follow `DESIGN.md` for styling. `app/nexus.css` defines the design tokens and `app/reference.css` contains the reference-inspired visual treatment. Scroll and interaction animations are in `app/motion.css` and `components/usePortfolioMotion.ts`. The navigation theme toggle remembers the visitor’s preference.
+| Path | Purpose |
+| --- | --- |
+| `app/` | App Router, global styles, SEO routes, and contact API. |
+| `components/` | Portfolio sections, interactive components, animations, and editable content in `data.ts`. |
+| `lib/` | Contact validation and site configuration. |
+| `public/` | Avatars, fonts, project images, résumé, and social preview. |
 
-
-## Search and social sharing
-
-Set `SITE_URL` in the production environment to your actual public site origin before building. On Vercel, the production project URL is also supported. This enables canonical URLs, the sitemap, and the social share image. A local build omits public URLs until a deployment origin is configured.
-
-## Contact form email delivery
-
-The contact form posts to `/api/contact`, validates the submission on the server, and sends a plain-text email through SMTP with the visitor’s address as Reply-To.
-
-1. Copy `.env.example` to `.env.local`.
-2. Enter your SMTP provider’s host, port, credentials, and authorized sender address. For Gmail, use your SMTP-enabled account and its app password as `SMTP_PASS`.
-3. Set `CONTACT_TO_EMAIL` to the inbox receiving the contact messages and restart the application. The same environment variables are needed in production.
-
-Keep the SMTP credentials server-side. The form returns a delivery-unavailable message if SMTP is missing, and preserves the visitor’s inputs if sending fails.
+See [DESIGN.md](DESIGN.md) for the visual system and [AGENTS.md](AGENTS.md) for contributor guidelines.
