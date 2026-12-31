@@ -52,4 +52,4 @@ To personalize the site, edit `components/data.ts` for profile information, proj
 | `lib/` | Contact validation and site configuration. |
 | `public/` | Avatars, fonts, project images, résumé, and social preview. |
 
-See [DESIGN.md](DESIGN.md) for the visual system and [AGENTS.md](AGENTS.md) for contributor guidelines.
+
